@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: phonebook-backend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=/app/data/phonebook.db
+    networks:
+      - phonebook-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: phonebook-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - phonebook-network
+    restart: unless-stopped
+
+networks:
+  phonebook-network:
+    driver: bridge
+
+volumes:
+  data:

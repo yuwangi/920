@@ -1,0 +1,23 @@
+# Apache 配置
+# 启用 mod_rewrite 将所有请求路由到 index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # 如果请求的是真实文件或目录，直接返回
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # 否则路由到 index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# 设置默认字符集
+AddDefaultCharset UTF-8
+
+# 防止目录浏览
+Options -Indexes
+
+# 错误处理
+ErrorDocument 404 /index.php
